@@ -1,18 +1,18 @@
-// Service worker de CARGOS OCE (v3)
+// Service worker de CARGOS OCE (v4)
 // La app abre al instante con lo guardado en el celular (no espera a internet).
 // Cuando hay versión nueva, se bajan solo los archivos que cambiaron.
 const CACHE = "cargos-oce";
 const FUENTES = "cargos-fuentes";
 const FILES = {
- "icono-192.png": "67d2c252e2",
- "icono-512.png": "f8d0a40f71",
- "icono-apple-180.png": "b749cc8519",
- "icono-maskable-512.png": "470f085cfa",
- "index.html": "ffed836f79",
- "manifest.webmanifest": "0269e53917",
- "recursos.bin": "ee28a12553",
- "zxing-reader.js": "c2768efc48",
- "zxing_reader.wasm": "96705a57a7"
+ "icono-192.png": "de1591378c",
+ "icono-512.png": "9c0f7a5085",
+ "icono-apple-180.png": "2511cd9f54",
+ "icono-maskable-512.png": "ae02b954d2",
+ "index.html": "f8bbb1b756",
+ "manifest.webmanifest": "b8aaa69301",
+ "recursos.bin": "82742bf0a0",
+ "zxing-reader.js": "7eae17ea38",
+ "zxing_reader.wasm": "8451d7fe72"
 };
 const key = f => f + "?h=" + FILES[f];
 self.addEventListener("install", e => {
@@ -21,7 +21,12 @@ self.addEventListener("install", e => {
     if (await c.match(key(f))) return;                       // no cambió: se reutiliza
     const r = await fetch(key(f), { cache: "reload" });
     if (!r.ok) throw new Error(f + " " + r.status);
-    await c.put(key(f), r);
+    // GitHub puede tardar unos minutos en entregar lo recién publicado: si llega una copia vieja,
+    // no se instala (sigue la versión anterior) y se vuelve a probar la próxima vez que se abra
+    const buf = await r.arrayBuffer();
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 10);
+    if (h !== FILES[f]) throw new Error(f + " todavía no está actualizado");
+    await c.put(key(f), new Response(buf, { status: 200, headers: r.headers }));
   }))));
 });
 self.addEventListener("activate", e => {
