@@ -1,4 +1,4 @@
-// Service worker de CARGOS OCE (v2)
+// Service worker de CARGOS OCE (v3)
 // La app abre al instante con lo guardado en el celular (no espera a internet).
 // Cuando hay versión nueva, se bajan solo los archivos que cambiaron.
 const CACHE = "cargos-oce";
@@ -8,7 +8,7 @@ const FILES = {
  "icono-512.png": "f8d0a40f71",
  "icono-apple-180.png": "b749cc8519",
  "icono-maskable-512.png": "470f085cfa",
- "index.html": "39ec31d536",
+ "index.html": "ffed836f79",
  "manifest.webmanifest": "0269e53917",
  "recursos.bin": "ee28a12553",
  "zxing-reader.js": "c2768efc48",
@@ -19,7 +19,7 @@ self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(Object.keys(FILES).map(async f => {
     if (await c.match(key(f))) return;                       // no cambió: se reutiliza
-    const r = await fetch(f, { cache: "reload" });
+    const r = await fetch(key(f), { cache: "reload" });
     if (!r.ok) throw new Error(f + " " + r.status);
     await c.put(key(f), r);
   }))));
@@ -41,7 +41,7 @@ self.addEventListener("fetch", e => {
     let f = full.slice(scope.length);
     if (f === "" || f.endsWith("/")) f = "index.html";
     if (FILES[f]) {
-      e.respondWith(caches.open(CACHE).then(async c => (await c.match(key(f))) || fetch(f, { cache: "reload" }).then(r => { if (r.ok) c.put(key(f), r.clone()); return r; })));
+      e.respondWith(caches.open(CACHE).then(async c => (await c.match(key(f))) || fetch(key(f), { cache: "reload" }).then(r => { if (r.ok) c.put(key(f), r.clone()); return r; })));
       return;
     }
   }
