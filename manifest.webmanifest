@@ -1,7 +1,7 @@
 {
   "name": "CARGOS OCE",
   "short_name": "CARGOS OCE",
-  "description": "Rebanding: registra el cambio de equipos de radio APX y lo manda por WhatsApp y a la planilla.",
+  "description": "Cargos OCE: registra el cambio de equipos de radio y handys y lo manda por WhatsApp y a la planilla.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
