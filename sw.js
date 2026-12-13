@@ -1,16 +1,16 @@
-// Service worker de CARGOS OCE (v13)
+// Service worker de CARGOS OCE (v14)
 // La app abre al instante con lo guardado en el celular (no espera a internet).
 // Cuando hay versión nueva, se bajan solo los archivos que cambiaron.
 const CACHE = "cargos-oce";
 const FUENTES = "cargos-fuentes";
 const FILES = {
- "icono-192.png": "de1591378c",
- "icono-512.png": "9c0f7a5085",
- "icono-apple-180.png": "2511cd9f54",
- "icono-maskable-512.png": "ae02b954d2",
- "index.html": "5b76bf8753",
+ "icono-192.png": "bb28176552",
+ "icono-512.png": "4b018a5fd8",
+ "icono-apple-180.png": "0903ad8e88",
+ "icono-maskable-512.png": "3254229e86",
+ "index.html": "c24268d842",
  "manifest.webmanifest": "a8e45f817e",
- "recursos.bin": "82742bf0a0",
+ "recursos.bin": "6af0b9eab3",
  "zxing-reader.js": "7eae17ea38",
  "zxing_reader.wasm": "8451d7fe72"
 };
